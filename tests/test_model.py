@@ -25,14 +25,14 @@ def test_category_counters(sample_product):
     Category.category_count = 0
     Category.product_count = 0
 
-    category1 = Category(
+    Category(
         "Электроника", "Гаджеты", [sample_product]
     )
     assert Category.category_count == 1
     assert Category.product_count == 1
 
     product2 = Product("Iphone 15", "смартфон", 95000.0, 3)
-    category2 = Category(
+    Category(
         "Телефоны", "Apple", [sample_product, product2]
     )
 
