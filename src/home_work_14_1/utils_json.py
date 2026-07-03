@@ -1,8 +1,10 @@
 import json
 from src.home_work_14_1.model import Category, Product
+from config import PRODUCTS_JSON_PATH
+from typing import List
 
 
-def load_data(file_path: str) -> list:
+def load_data(file_path=PRODUCTS_JSON_PATH):
     """Загружает данные из JSON-файла и инициализирует объекты классов."""
     with open(file_path, "r", encoding="utf-8") as file:
         data = json.load(file)

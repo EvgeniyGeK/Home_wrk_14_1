@@ -1,5 +1,8 @@
 import pytest
 from src.home_work_14_1.model import Category, Product
+import json
+from unittest.mock import mock_open, patch
+from src.home_work_14_1.utils_json import load_data
 
 
 def test_product_init(sample_product):
@@ -35,3 +38,30 @@ def test_category_counters(sample_product):
 
     assert Category.category_count == 2
     assert Category.product_count == 3
+
+
+def test_load_data():
+    """Тест корректности загрузки данных и создания объектов из JSON-строки."""
+    test_json_data = json.dumps([
+        {
+            "name": "Книги",
+            "description": "Печатная продукция",
+            "products": [
+                {
+                    "name": "Изучаем Python",
+                    "description": "Учебник",
+                    "price": 1500.0,
+                    "quantity": 10
+                }
+            ]
+        }
+    ])
+
+    with patch("builtins.open", mock_open(read_data=test_json_data)):
+        result = load_data()
+
+    assert len(result) == 1
+    assert isinstance(result[0], Category)
+    assert result[0].name == "Книги"
+
+
