@@ -6,9 +6,10 @@ class Product:
         self.price = price
         self.quantity = quantity
 
-class Category:
 
+class Category:
     """Атрибуты класса для подсчета количества"""
+
     category_count = 0
     product_count = 0
 

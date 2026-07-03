@@ -1,7 +1,8 @@
 import json
-from src.home_work_14_1.model import Category, Product
-from config import PRODUCTS_JSON_PATH
 from typing import List
+
+from config import PRODUCTS_JSON_PATH
+from src.home_work_14_1.model import Category, Product
 
 
 def load_data(file_path=PRODUCTS_JSON_PATH):
