@@ -1,0 +1,37 @@
+[project]
+name = "home-work-14-1"
+version = "0.1.0"
+description = ""
+authors = [
+    {name = "Evgeni",email = "evgeniygek@gmail.com"}
+]
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+]
+
+[tool.poetry]
+packages = [{include = "home_work_14_1", from = "src"}]
+
+[tool.poetry.group.lint.dependencies]
+isort = "^8.0.1"
+black = "^26.5.1"
+mypy = "^2.1.0"
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.black]
+line-length = 88
+target-version = ['py313']
+
+[tool.isort]
+profile = "black"
+line_length = 88
+
+[tool.mypy]
+python_version = "3.13"
+warn_return_any = true
+warn_unused_configs = true
+disallow_utyped_defs = true
