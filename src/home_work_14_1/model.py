@@ -7,8 +7,15 @@ class Product:
         self.quantity = quantity
 
     @classmethod
-    def new_product(cls, name: str, description: str, price: float, quantity: int):
+    def new_product(cls, name: str, description: str, price: float, quantity: int,products_list: list = None):
         """Класс-метод для создания и возврата нового объекта Product."""
+        if products_list:
+            for existing_product in products_list:
+                if existing_product.name == name:
+                    existing_product.quantity += quantity
+                    if price > existing_product.price:
+                        existing_product.price = price
+                    return existing_product
         return cls(name, description, price, quantity)
 
 
