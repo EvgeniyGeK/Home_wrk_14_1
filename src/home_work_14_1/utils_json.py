@@ -14,13 +14,14 @@ def load_data(file_path=PRODUCTS_JSON_PATH):
     for category_data in data:
         products_list = []
         for product_data in category_data["products"]:
-            product = Product(
+            new_product = Product.new_product(
                 name=product_data["name"],
                 description=product_data["description"],
                 price=product_data["price"],
                 quantity=product_data["quantity"],
             )
-            products_list.append(product)
+            if new_product not in products_list:
+                products_list.append(new_product)
 
         category = Category(
             name=category_data["name"],

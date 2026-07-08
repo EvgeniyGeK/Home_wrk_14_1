@@ -7,47 +7,95 @@ from src.home_work_14_1.model import Category, Product
 from src.home_work_14_1.utils_json import load_data
 
 
-def test_product_init(sample_product):
-    """Тест корректности инициализации объекта Product."""
-    assert sample_product.name == "Samsung Galaxy S23"
-    assert sample_product.description == "смартфон"
+def test_category_add_product(sample_category):
+    """Тест приватного добавления товара через add_product."""
+    new_prod = Product("Xiaomi", "бюджетный", 20000.0, 10)
+
+    sample_category.add_product(new_prod)
+
+    expected_output = (
+        "Samsung Galaxy S23, 80000.0 руб. Остаток: 5 шт.\n"
+        "Xiaomi, 20000.0 руб. Остаток: 10 шт."
+    )
+    assert sample_category.products == expected_output
+
+
+def test_new_product_creation():
+    """Тест создания абсолютно нового продукта через класс-метод."""
+    prod = Product.new_product("Iphone 15", "Флагман", 100000.0, 3)
+    assert prod.name == "Iphone 15"
+    assert prod.price == 100000.0
+    assert prod.quantity == 3
+
+
+def test_new_product_duplicate_higher_price():
+    """Тест складывания остатков и выбор большей цены."""
+    p1 = Product("Iphone 15", "Старый", 90000.0, 2)
+    products_list = [p1]
+
+    updated_prod = Product.new_product("Iphone 15", "Новый", 100000.0, 3, products_list)
+
+    assert updated_prod.quantity == 5  # 2 + 3
+    assert updated_prod.price == 100000.0
+
+
+def test_new_product_duplicate_lower_price():
+    """Тест складывания остатков и сохранение старой большей цены."""
+    p1 = Product("Iphone 15", "Старый", 100000.0, 2)
+    products_list = [p1]
+
+    updated_prod = Product.new_product("Iphone 15", "Новый", 80000.0, 4, products_list)
+
+    assert updated_prod.quantity == 6
+    assert updated_prod.price == 100000.0
+
+
+def test_price_setter_invalid(sample_product, capsys):
+    """Тест установки некорректной цены (<= 0)."""
+    sample_product.price = -500
+    captured = capsys.readouterr()
+    assert "Цена не должна быть нулевая или отрицательная" in captured.out
     assert sample_product.price == 80000.0
-    assert sample_product.quantity == 5
 
 
-def test_category_init(sample_category, sample_product):
-    """Тест корректности инициализации объекта Category."""
-    assert sample_category.name == "Электроника"
-    assert sample_category.description == "Смартфоны и гаджеты"
-    assert sample_category.products == [sample_product]
+def test_price_setter_increase(sample_product):
+    """Тест обычного повышения цены (без input)."""
+    sample_product.price = 85000.0
+    assert sample_product.price == 85000.0
 
 
-def test_category_counters(sample_product):
-    """Тест корректности подсчета количества категорий и продуктов."""
-    Category.category_count = 0
-    Category.product_count = 0
+def test_price_setter_decrease_confirm(sample_product, monkeypatch, capsys):
+    """Тест снижения цены с подтверждением 'y'."""
+    monkeypatch.setattr("builtins.input", lambda _: "y")
 
-    Category("Электроника", "Гаджеты", [sample_product])
-    assert Category.category_count == 1
-    assert Category.product_count == 1
+    sample_product.price = 75000.0
+    captured = capsys.readouterr()
 
-    product2 = Product("Iphone 15", "смартфон", 95000.0, 3)
-    Category("Телефоны", "Apple", [sample_product, product2])
+    assert "Цена успешно снижена" in captured.out
+    assert sample_product.price == 75000.0
 
-    assert Category.category_count == 2
-    assert Category.product_count == 3
+
+def test_price_setter_decrease_reject(sample_product, monkeypatch, capsys):
+    """Тест отмены снижения цены при вводе 'n'."""
+    monkeypatch.setattr("builtins.input", lambda _: "n")
+
+    sample_product.price = 75000.0
+    captured = capsys.readouterr()
+
+    assert "Действие отменено" in captured.out
+    assert sample_product.price == 80000.0
 
 
 def test_load_data():
-    """Тест корректности загрузки данных и создания объектов из JSON-строки."""
+    """Тест корректности загрузки данных из JSON через патч."""
     test_json_data = json.dumps(
         [
             {
                 "name": "Книги",
-                "description": "Печатная продукция",
+                "description": "Печать",
                 "products": [
                     {
-                        "name": "Изучаем Python",
+                        "name": "Python",
                         "description": "Учебник",
                         "price": 1500.0,
                         "quantity": 10,
@@ -58,7 +106,7 @@ def test_load_data():
     )
 
     with patch("builtins.open", mock_open(read_data=test_json_data)):
-        result = load_data()
+        result = load_data("fake_path.json")
 
     assert len(result) == 1
     assert isinstance(result[0], Category)

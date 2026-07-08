@@ -3,8 +3,49 @@ class Product:
         """Создание класса продуктов"""
         self.name = name
         self.description = description
-        self.price = price
+        self.__price = price
         self.quantity = quantity
+
+    @classmethod
+    def new_product(
+        cls,
+        name: str,
+        description: str,
+        price: float,
+        quantity: int,
+        products_list: list = None,
+    ):
+        """Класс-метод для создания и возврата нового объекта Product."""
+        if products_list:
+            for existing_product in products_list:
+                if existing_product.name == name:
+                    existing_product.quantity += quantity
+                    if price > existing_product.price:
+                        existing_product.price = price
+                    return existing_product
+        return cls(name, description, price, quantity)
+
+    @property
+    def price(self) -> float:
+        """Геттер для получения приватной цены товара."""
+        return self.__price
+
+    @price.setter
+    def price(self, new_price: float):
+        """Сеттер для валидации и установки новой цены товара с подтверждением снижения."""
+        if new_price <= 0:
+            print("Цена не должна быть нулевая или отрицательная")
+        elif new_price < self.__price:
+            user_answer = input(
+                f"Вы уверены, что хотите снизить цену товара с {self.__price} до {new_price} руб.? (y/n): "
+            )
+            if user_answer.lower() == "y":
+                self.__price = new_price
+                print("Цена успешно снижена.")
+            else:
+                print("Действие отменено. Цена осталась прежней.")
+        else:
+            self.__price = new_price
 
 
 class Category:
@@ -17,8 +58,23 @@ class Category:
         """Создание категорий"""
         self.name = name
         self.description = description
-        self.products = products
+        self.__products = products
 
         """Автоматически увеличиваем счетчики при создании новой категории"""
         Category.category_count += 1
         Category.product_count += len(products)
+
+    def add_product(self, product):
+        """Добавляет объект Product в приватный список товаров."""
+        self.__products.append(product)
+        Category.product_count += 1
+
+    @property
+    def products(self) -> str:
+        """Возвращает строковое представление всех товаров категории."""
+        product_strings = []
+        for product in self.__products:
+            product_strings.append(
+                f"{product.name}, {product.price} руб. Остаток: {product.quantity} шт."
+            )
+        return "\n".join(product_strings)
