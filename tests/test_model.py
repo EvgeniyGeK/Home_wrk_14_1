@@ -18,3 +18,21 @@ def test_category_add_product(sample_category):
         "Xiaomi, 20000.0 руб. Остаток: 10 шт."
     )
     assert sample_category.products == expected_output
+
+def test_new_product_creation():
+    """Тест создания абсолютно нового продукта через класс-метод."""
+    prod = Product.new_product("Iphone 15", "Флагман", 100000.0, 3)
+    assert prod.name == "Iphone 15"
+    assert prod.price == 100000.0
+    assert prod.quantity == 3
+
+
+def test_new_product_duplicate_higher_price():
+    """Тест дубликата: складывание остатков и выбор большей цены."""
+    p1 = Product("Iphone 15", "Старый", 90000.0, 2)
+    products_list = [p1]
+
+    updated_prod = Product.new_product("Iphone 15", "Новый", 100000.0, 3, products_list)
+
+    assert updated_prod.quantity == 5  # 2 + 3
+    assert updated_prod.price == 100000.0  # Выбрана большая цена
