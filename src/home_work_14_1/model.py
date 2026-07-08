@@ -25,9 +25,18 @@ class Product:
 
     @price.setter
     def price(self, new_price: float):
-        """Сеттер для валидации и установки новой цены товара."""
+        """Сеттер для валидации и установки новой цены товара с подтверждением снижения."""
         if new_price <= 0:
             print("Цена не должна быть нулевая или отрицательная")
+        elif new_price < self.__price:
+            user_answer = input(
+                f"Вы уверены, что хотите снизить цену товара с {self.__price} до {new_price} руб.? (y/n): "
+            )
+            if user_answer.lower() == "y":
+                self.__price = new_price
+                print("Цена успешно снижена.")
+            else:
+                print("Действие отменено. Цена осталась прежней.")
         else:
             self.__price = new_price
 
