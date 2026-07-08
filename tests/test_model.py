@@ -28,11 +28,22 @@ def test_new_product_creation():
 
 
 def test_new_product_duplicate_higher_price():
-    """Тест дубликата: складывание остатков и выбор большей цены."""
+    """Тест складывания остатков и выбор большей цены."""
     p1 = Product("Iphone 15", "Старый", 90000.0, 2)
     products_list = [p1]
 
     updated_prod = Product.new_product("Iphone 15", "Новый", 100000.0, 3, products_list)
 
     assert updated_prod.quantity == 5  # 2 + 3
-    assert updated_prod.price == 100000.0  # Выбрана большая цена
+    assert updated_prod.price == 100000.0
+
+
+def test_new_product_duplicate_lower_price():
+    """Тест складывания остатков и сохранение старой большей цены."""
+    p1 = Product("Iphone 15", "Старый", 100000.0, 2)
+    products_list = [p1]
+
+    updated_prod = Product.new_product("Iphone 15", "Новый", 80000.0, 4, products_list)
+
+    assert updated_prod.quantity == 6
+    assert updated_prod.price == 100000.0
