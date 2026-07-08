@@ -10,6 +10,9 @@ class Product:
         """Возвращает строковое представление продукта."""
         return f"{self.name}, {self.price} руб. Остаток: {self.quantity} шт."
 
+
+
+
     @classmethod
     def new_product(
         cls,
@@ -75,10 +78,10 @@ class Category:
 
     @property
     def products(self) -> str:
-        """Возвращает строковое представление всех товаров категории."""
-        product_strings = []
-        for product in self.__products:
-            product_strings.append(
-                f"{product.name}, {product.price} руб. Остаток: {product.quantity} шт."
-            )
-        return "\n".join(product_strings)
+        """Оптимизированный геттер с использованием __str__ продукта."""
+        return "\n".join([str(product) for product in self.__products])
+
+    def __str__(self) -> str:
+        """Возвращает строковое представление категории с подсчетом всех штук на складе."""
+        total_quantity = sum(product.quantity for product in self.__products)
+        return f"{self.name}, количество продуктов: {total_quantity} шт."
