@@ -20,7 +20,9 @@ def load_data(file_path=PRODUCTS_JSON_PATH):
                 price=product_data["price"],
                 quantity=product_data["quantity"],
             )
-            products_list.append(new_product)
+            if new_product not in products_list:
+                products_list.append(new_product)
+
 
         category = Category(
             name=category_data["name"],
