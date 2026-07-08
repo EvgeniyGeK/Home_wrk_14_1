@@ -7,7 +7,14 @@ class Product:
         self.quantity = quantity
 
     @classmethod
-    def new_product(cls, name: str, description: str, price: float, quantity: int,products_list: list = None):
+    def new_product(
+        cls,
+        name: str,
+        description: str,
+        price: float,
+        quantity: int,
+        products_list: list = None,
+    ):
         """Класс-метод для создания и возврата нового объекта Product."""
         if products_list:
             for existing_product in products_list:
@@ -71,4 +78,3 @@ class Category:
                 f"{product.name}, {product.price} руб. Остаток: {product.quantity} шт."
             )
         return "\n".join(product_strings)
-

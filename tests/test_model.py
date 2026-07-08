@@ -19,6 +19,7 @@ def test_category_add_product(sample_category):
     )
     assert sample_category.products == expected_output
 
+
 def test_new_product_creation():
     """Тест создания абсолютно нового продукта через класс-метод."""
     prod = Product.new_product("Iphone 15", "Флагман", 100000.0, 3)
@@ -87,15 +88,22 @@ def test_price_setter_decrease_reject(sample_product, monkeypatch, capsys):
 
 def test_load_data():
     """Тест корректности загрузки данных из JSON через патч."""
-    test_json_data = json.dumps([
-        {
-            "name": "Книги",
-            "description": "Печать",
-            "products": [
-                {"name": "Python", "description": "Учебник", "price": 1500.0, "quantity": 10}
-            ]
-        }
-    ])
+    test_json_data = json.dumps(
+        [
+            {
+                "name": "Книги",
+                "description": "Печать",
+                "products": [
+                    {
+                        "name": "Python",
+                        "description": "Учебник",
+                        "price": 1500.0,
+                        "quantity": 10,
+                    }
+                ],
+            }
+        ]
+    )
 
     with patch("builtins.open", mock_open(read_data=test_json_data)):
         result = load_data("fake_path.json")
@@ -103,4 +111,3 @@ def test_load_data():
     assert len(result) == 1
     assert isinstance(result[0], Category)
     assert result[0].name == "Книги"
-
