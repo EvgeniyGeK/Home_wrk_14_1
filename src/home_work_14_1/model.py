@@ -87,7 +87,15 @@ class Category:
         """Оптимизированный геттер с использованием __str__ продукта."""
         return "\n".join([str(product) for product in self.__products])
 
+    @property
+    def raw_products(self) -> list:
+        """Возвращает сырой список объектов продуктов."""
+        return self.__products
+
     def __str__(self) -> str:
         """Возвращает строковое представление категории с подсчетом всех штук на складе."""
         total_quantity = sum(product.quantity for product in self.__products)
         return f"{self.name}, количество продуктов: {total_quantity} шт."
+
+
+    
