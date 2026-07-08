@@ -47,3 +47,39 @@ def test_new_product_duplicate_lower_price():
 
     assert updated_prod.quantity == 6
     assert updated_prod.price == 100000.0
+
+
+def test_price_setter_invalid(sample_product, capsys):
+    """Тест установки некорректной цены (<= 0)."""
+    sample_product.price = -500
+    captured = capsys.readouterr()
+    assert "Цена не должна быть нулевая или отрицательная" in captured.out
+    assert sample_product.price == 80000.0
+
+
+def test_price_setter_increase(sample_product):
+    """Тест обычного повышения цены (без input)."""
+    sample_product.price = 85000.0
+    assert sample_product.price == 85000.0
+
+
+def test_price_setter_decrease_confirm(sample_product, monkeypatch, capsys):
+    """Тест снижения цены с подтверждением 'y'."""
+    monkeypatch.setattr("builtins.input", lambda _: "y")
+
+    sample_product.price = 75000.0
+    captured = capsys.readouterr()
+
+    assert "Цена успешно снижена" in captured.out
+    assert sample_product.price == 75000.0
+
+
+def test_price_setter_decrease_reject(sample_product, monkeypatch, capsys):
+    """Тест отмены снижения цены при вводе 'n'."""
+    monkeypatch.setattr("builtins.input", lambda _: "n")
+
+    sample_product.price = 75000.0
+    captured = capsys.readouterr()
+
+    assert "Действие отменено" in captured.out
+    assert sample_product.price == 80000.0
