@@ -83,3 +83,24 @@ def test_price_setter_decrease_reject(sample_product, monkeypatch, capsys):
 
     assert "Действие отменено" in captured.out
     assert sample_product.price == 80000.0
+
+
+def test_load_data():
+    """Тест корректности загрузки данных из JSON через патч."""
+    test_json_data = json.dumps([
+        {
+            "name": "Книги",
+            "description": "Печать",
+            "products": [
+                {"name": "Python", "description": "Учебник", "price": 1500.0, "quantity": 10}
+            ]
+        }
+    ])
+
+    with patch("builtins.open", mock_open(read_data=test_json_data)):
+        result = load_data("fake_path.json")
+
+    assert len(result) == 1
+    assert isinstance(result[0], Category)
+    assert result[0].name == "Книги"
+
