@@ -122,3 +122,11 @@ def test_product_str(sample_product):
 def test_category_str(sample_category):
     """Тест строкового отображения категории (__str__)."""
     assert str(sample_category) == "Электроника, количество продуктов: 5 шт."
+
+
+def test_product_add():
+    """Тест сложения двух продуктов (__add__)."""
+    prod_a = Product("Смартфон", "Описание", 100.0, 10)
+    prod_b = Product("Чехол", "Описание", 200.0, 2)
+
+    assert prod_a + prod_b == 1400.0
