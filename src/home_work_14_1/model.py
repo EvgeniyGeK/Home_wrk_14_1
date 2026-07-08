@@ -3,7 +3,7 @@ class Product:
         """Создание класса продуктов"""
         self.name = name
         self.description = description
-        self.price = price
+        self.__price = price
         self.quantity = quantity
 
     @classmethod
@@ -17,6 +17,19 @@ class Product:
                         existing_product.price = price
                     return existing_product
         return cls(name, description, price, quantity)
+
+    @property
+    def price(self) -> float:
+        """Геттер для получения приватной цены товара."""
+        return self.__price
+
+    @price.setter
+    def price(self, new_price: float):
+        """Сеттер для валидации и установки новой цены товара."""
+        if new_price <= 0:
+            print("Цена не должна быть нулевая или отрицательная")
+        else:
+            self.__price = new_price
 
 
 class Category:
