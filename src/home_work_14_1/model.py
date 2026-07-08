@@ -98,4 +98,23 @@ class Category:
         return f"{self.name}, количество продуктов: {total_quantity} шт."
 
 
-    
+class CategoryIterator:
+
+    def __init__(self, category_obj):
+        """Новый вспомогательный класс, с помощью которого можно перебирать товары одной категории, в цикле for"""
+        self.__products = category_obj.raw_products
+        self.__index = 0
+
+    def __iter__(self):
+        """Метод __iter__ возвращает сам объект-итератор"""
+        return self
+
+    def __next__(self):
+        """Перемещаемся по списку"""
+        if self.__index < len(self.__products):
+            product = self.__products[self.__index]
+            self.__index += 1
+            return product
+        else:
+            raise StopIteration
+
