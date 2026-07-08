@@ -6,6 +6,11 @@ class Product:
         self.price = price
         self.quantity = quantity
 
+    @classmethod
+    def new_product(cls, name: str, description: str, price: float, quantity: int):
+        """Класс-метод для создания и возврата нового объекта Product."""
+        return cls(name, description, price, quantity)
+
 
 class Category:
     """Атрибуты класса для подсчета количества"""
