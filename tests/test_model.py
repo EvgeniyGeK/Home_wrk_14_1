@@ -3,7 +3,7 @@ from unittest.mock import mock_open, patch
 
 import pytest
 
-from src.home_work_14_1.model import Category, Product, CategoryIterator
+from src.home_work_14_1.model import Category, CategoryIterator, Product
 from src.home_work_14_1.utils_json import load_data
 
 
@@ -111,7 +111,6 @@ def test_load_data():
     assert len(result) == 1
     assert isinstance(result[0], Category)
     assert result[0].name == "Книги"
-
 
 
 def test_product_str(sample_product):
