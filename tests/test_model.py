@@ -111,3 +111,14 @@ def test_load_data():
     assert len(result) == 1
     assert isinstance(result[0], Category)
     assert result[0].name == "Книги"
+
+
+
+def test_product_str(sample_product):
+    """Тест строкового отображения продукта (__str__)."""
+    assert str(sample_product) == "Samsung Galaxy S23, 80000.0 руб. Остаток: 5 шт."
+
+
+def test_category_str(sample_category):
+    """Тест строкового отображения категории (__str__)."""
+    assert str(sample_category) == "Электроника, количество продуктов: 5 шт."
