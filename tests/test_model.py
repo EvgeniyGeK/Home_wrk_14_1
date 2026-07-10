@@ -5,6 +5,8 @@ import pytest
 
 from src.home_work_14_1.model import Category, CategoryIterator, Product
 from src.home_work_14_1.utils_json import load_data
+from src.home_work_14_1.lawn_grass import LawnGrass
+from src.home_work_14_1.smartphone import Smartphone
 
 
 def test_category_add_product(sample_category):
@@ -142,3 +144,40 @@ def test_category_iterator(sample_category):
     assert len(products_from_iterator) == 2
     assert products_from_iterator[0].name == "Samsung Galaxy S23"
     assert products_from_iterator[1].name == "Iphone 15"
+
+
+def test_smartphone_init():
+    """Тест корректности инициализации объекта Smartphone."""
+    phone = Smartphone(
+        name="iPhone 15",
+        description="Флагман Apple",
+        price=100000.0,
+        quantity=5,
+        efficiency=4.5,
+        model="Pro",
+        memory=256,
+        color="Titanium",
+    )
+    assert phone.name == "iPhone 15"
+    assert phone.efficiency == 4.5
+    assert phone.memory == 256
+    assert phone.color == "Titanium"
+    assert (
+        str(phone) == "iPhone 15, 100000.0 руб. Остаток: 5 шт."
+    )
+
+
+def test_lawn_grass_init():
+    """Тест корректности инициализации объекта LawnGrass."""
+    grass = LawnGrass(
+        name="Изумруд",
+        description="Быстрорастущая трава",
+        price=500.0,
+        quantity=20,
+        country="Россия",
+        germination_period="10 дней",
+        color="Зеленый",
+    )
+    assert grass.name == "Изумруд"
+    assert grass.country == "Россия"
+    assert grass.germination_period == "10 дней"
