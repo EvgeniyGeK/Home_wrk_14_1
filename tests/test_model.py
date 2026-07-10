@@ -181,3 +181,16 @@ def test_lawn_grass_init():
     assert grass.name == "Изумруд"
     assert grass.country == "Россия"
     assert grass.germination_period == "10 дней"
+
+
+def test_add_products_same_class():
+    """Тест успешного сложения товаров одного класса."""
+    phone1 = Smartphone(
+        "iPhone 15", "Apple", 100000.0, 2, 4.5, "Pro", 256, "Silver"
+    )
+    phone2 = Smartphone(
+        "iPhone 14", "Apple", 80000.0, 3, 4.0, "Base", 128, "Black"
+    )
+
+    # 100000 * 2 + 80000 * 3 = 200000 + 240000 = 440000.0
+    assert phone1 + phone2 == 440000.0
