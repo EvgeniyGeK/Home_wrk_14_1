@@ -10,9 +10,9 @@ class Product:
         """Возвращает строковое представление продукта."""
         return f"{self.name}, {self.price} руб. Остаток: {self.quantity} шт."
 
-    def __add__(self, other) -> float:
-        """Возвращает суммарную стоимость остатков двух товаров на складе."""
-        if isinstance(other, Product):
+    def __add__(self, other):
+        """Складывает стоимость товаров только если они строго одного класса."""
+        if type(self) is type(other):
             total_self = self.price * self.quantity
             total_other = other.price * other.quantity
             return total_self + total_other
