@@ -3,7 +3,7 @@ from unittest.mock import mock_open, patch
 
 import pytest
 
-from src.home_work_14_1.model import Category, Product
+from src.home_work_14_1.model import Category, CategoryIterator, Product
 from src.home_work_14_1.utils_json import load_data
 
 
@@ -111,3 +111,34 @@ def test_load_data():
     assert len(result) == 1
     assert isinstance(result[0], Category)
     assert result[0].name == "Книги"
+
+
+def test_product_str(sample_product):
+    """Тест строкового отображения продукта (__str__)."""
+    assert str(sample_product) == "Samsung Galaxy S23, 80000.0 руб. Остаток: 5 шт."
+
+
+def test_category_str(sample_category):
+    """Тест строкового отображения категории (__str__)."""
+    assert str(sample_category) == "Электроника, количество продуктов: 5 шт."
+
+
+def test_product_add():
+    """Тест сложения двух продуктов (__add__)."""
+    prod_a = Product("Смартфон", "Описание", 100.0, 10)
+    prod_b = Product("Чехол", "Описание", 200.0, 2)
+
+    assert prod_a + prod_b == 1400.0
+
+
+def test_category_iterator(sample_category):
+    """Тест работы итератора CategoryIterator."""
+    new_prod = Product("Iphone 15", "Флагман", 95000.0, 3)
+    sample_category.add_product(new_prod)
+
+    iterator = CategoryIterator(sample_category)
+    products_from_iterator = [prod for prod in iterator]
+
+    assert len(products_from_iterator) == 2
+    assert products_from_iterator[0].name == "Samsung Galaxy S23"
+    assert products_from_iterator[1].name == "Iphone 15"
