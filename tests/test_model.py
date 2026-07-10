@@ -3,10 +3,10 @@ from unittest.mock import mock_open, patch
 
 import pytest
 
-from src.home_work_14_1.model import Category, CategoryIterator, Product
-from src.home_work_14_1.utils_json import load_data
 from src.home_work_14_1.lawn_grass import LawnGrass
+from src.home_work_14_1.model import Category, CategoryIterator, Product
 from src.home_work_14_1.smartphone import Smartphone
+from src.home_work_14_1.utils_json import load_data
 
 
 def test_new_product_creation():
@@ -149,9 +149,7 @@ def test_smartphone_init():
     assert phone.efficiency == 4.5
     assert phone.memory == 256
     assert phone.color == "Titanium"
-    assert (
-        str(phone) == "iPhone 15, 100000.0 руб. Остаток: 5 шт."
-    )
+    assert str(phone) == "iPhone 15, 100000.0 руб. Остаток: 5 шт."
 
 
 def test_lawn_grass_init():
@@ -172,12 +170,8 @@ def test_lawn_grass_init():
 
 def test_add_products_same_class():
     """Тест успешного сложения товаров одного класса."""
-    phone1 = Smartphone(
-        "iPhone 15", "Apple", 100000.0, 2, 4.5, "Pro", 256, "Silver"
-    )
-    phone2 = Smartphone(
-        "iPhone 14", "Apple", 80000.0, 3, 4.0, "Base", 128, "Black"
-    )
+    phone1 = Smartphone("iPhone 15", "Apple", 100000.0, 2, 4.5, "Pro", 256, "Silver")
+    phone2 = Smartphone("iPhone 14", "Apple", 80000.0, 3, 4.0, "Base", 128, "Black")
 
     # 100000 * 2 + 80000 * 3 = 200000 + 240000 = 440000.0
     assert phone1 + phone2 == 440000.0
@@ -185,12 +179,8 @@ def test_add_products_same_class():
 
 def test_add_products_different_classes_raises_type_error():
     """Тест: сложение разных классов автоматически вызывает TypeError."""
-    phone = Smartphone(
-        "iPhone 15", "Apple", 100000.0, 2, 4.5, "Pro", 256, "Silver"
-    )
-    grass = LawnGrass(
-        "Изумруд", "Трава", 500.0, 20, "Россия", "10 дней", "Зеленый"
-    )
+    phone = Smartphone("iPhone 15", "Apple", 100000.0, 2, 4.5, "Pro", 256, "Silver")
+    grass = LawnGrass("Изумруд", "Трава", 500.0, 20, "Россия", "10 дней", "Зеленый")
 
     with pytest.raises(TypeError):
         phone + grass
@@ -198,9 +188,7 @@ def test_add_products_different_classes_raises_type_error():
 
 def test_category_add_product_validation(sample_category):
     """Тест защиты метода add_product от добавления посторонних объектов."""
-    phone = Smartphone(
-        "iPhone 15", "Apple", 100000.0, 2, 4.5, "Pro", 256, "Silver"
-    )
+    phone = Smartphone("iPhone 15", "Apple", 100000.0, 2, 4.5, "Pro", 256, "Silver")
 
     sample_category.add_product(phone)
 
