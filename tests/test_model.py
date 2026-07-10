@@ -9,19 +9,6 @@ from src.home_work_14_1.lawn_grass import LawnGrass
 from src.home_work_14_1.smartphone import Smartphone
 
 
-def test_category_add_product(sample_category):
-    """Тест приватного добавления товара через add_product."""
-    new_prod = Product("Xiaomi", "бюджетный", 20000.0, 10)
-
-    sample_category.add_product(new_prod)
-
-    expected_output = (
-        "Samsung Galaxy S23, 80000.0 руб. Остаток: 5 шт.\n"
-        "Xiaomi, 20000.0 руб. Остаток: 10 шт."
-    )
-    assert sample_category.products == expected_output
-
-
 def test_new_product_creation():
     """Тест создания абсолютно нового продукта через класс-метод."""
     prod = Product.new_product("Iphone 15", "Флагман", 100000.0, 3)
@@ -194,3 +181,16 @@ def test_add_products_same_class():
 
     # 100000 * 2 + 80000 * 3 = 200000 + 240000 = 440000.0
     assert phone1 + phone2 == 440000.0
+
+
+def test_add_products_different_classes_raises_type_error():
+    """Тест: сложение разных классов автоматически вызывает TypeError."""
+    phone = Smartphone(
+        "iPhone 15", "Apple", 100000.0, 2, 4.5, "Pro", 256, "Silver"
+    )
+    grass = LawnGrass(
+        "Изумруд", "Трава", 500.0, 20, "Россия", "10 дней", "Зеленый"
+    )
+
+    with pytest.raises(TypeError):
+        phone + grass

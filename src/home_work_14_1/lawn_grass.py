@@ -1,4 +1,4 @@
-from model import Product
+from src.home_work_14_1.model import Product
 
 
 class LawnGrass(Product):
