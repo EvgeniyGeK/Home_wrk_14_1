@@ -194,3 +194,15 @@ def test_add_products_different_classes_raises_type_error():
 
     with pytest.raises(TypeError):
         phone + grass
+
+
+def test_category_add_product_validation(sample_category):
+    """Тест защиты метода add_product от добавления посторонних объектов."""
+    phone = Smartphone(
+        "iPhone 15", "Apple", 100000.0, 2, 4.5, "Pro", 256, "Silver"
+    )
+
+    sample_category.add_product(phone)
+
+    with pytest.raises(TypeError):
+        sample_category.add_product("Не товар, а просто строка")
