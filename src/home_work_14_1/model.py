@@ -1,4 +1,5 @@
 from abc import ABC, abstractmethod
+
 from src.home_work_14_1.order import AbstractOrderCategory
 
 
@@ -23,7 +24,9 @@ class LogMixin:
     price: float
     quantity: int
 
-    def __init__(self, name: str, description: str, price: float, quantity: int, *args, **kwargs):
+    def __init__(
+        self, name: str, description: str, price: float, quantity: int, *args, **kwargs
+    ):
         """Сначала вызываем конструкторы классов в цепочке наследования, печатаем информацию о них в консоль"""
         super().__init__(name, description, price, quantity, *args, **kwargs)
         print(f"Был создан объект: {self.__repr__()}")
@@ -32,15 +35,13 @@ class LogMixin:
         """Возвращает строковое представление объекта"""
         return f"{self.__class__.__name__}('{self.name}', '{self.description}', {self.price}, {self.quantity})"
 
-class Product(LogMixin,BaseProduct):
+
+class Product(LogMixin, BaseProduct):
     def __init__(self, name: str, description: str, price: float, quantity: int):
         """Передали основные свойства продукта в абстрактный класс, оставили только уникальную логику для цены"""
         self.__price = price
 
         super().__init__(name, description, price, quantity)
-
-
-
 
     def __str__(self) -> str:
         """Возвращает строковое представление продукта."""
@@ -97,7 +98,7 @@ class Product(LogMixin,BaseProduct):
             self.__price = new_price
 
 
-class Category (AbstractOrderCategory):
+class Category(AbstractOrderCategory):
     """Атрибуты класса для подсчета количества"""
 
     category_count = 0
