@@ -5,6 +5,7 @@ class BaseProduct(ABC):
 
     @abstractmethod
     def __init__(self, name: str, description: str, price: float, quantity: int):
+        """Методы для абстрактного класса"""
         self.name = name
         self.description = description
         self.price = price
@@ -14,13 +15,14 @@ class BaseProduct(ABC):
     def __str__(self) -> str:
         pass
 
-class Product:
+
+class Product(BaseProduct):
     def __init__(self, name: str, description: str, price: float, quantity: int):
-        """Создание класса продуктов"""
-        self.name = name
-        self.description = description
+        """Передали основные свойства продукта в абстрактный класс, оставили только уникальную логику для цены"""
+        super().__init__(name, description, price, quantity)
+
         self.__price = price
-        self.quantity = quantity
+
 
     def __str__(self) -> str:
         """Возвращает строковое представление продукта."""
