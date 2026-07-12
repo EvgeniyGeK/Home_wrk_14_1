@@ -201,8 +201,18 @@ def test_log_mixin_output(capsys):
     """Проверяем, что миксин автоматически печатает лог при создании продукта."""
     p = Product("Тест Лог", "Описание лога", 1000.0, 10)
 
-    # Перехватываем вывод в консоль
     captured = capsys.readouterr()
 
     assert "Был создан объект: Product('Тест Лог', 'Описание лога', 1000.0, 10)" in captured.out
+
+
+def test_order_creation(sample_product):
+    """Тест корректности инициализации объекта Order (Заказ)."""
+    order = Order(sample_product, 2)
+
+    assert order.product == sample_product
+    assert order.total_quantity == 2
+    # 80000 * 2 = 160000.0
+    assert order.total_price == 160000.0
+    assert str(order) == "Заказ: Samsung Galaxy S23, 2 шт. Итоговая стоимость: 160000.0 руб."
 
