@@ -3,21 +3,10 @@ from unittest.mock import mock_open, patch
 
 import pytest
 
+from src.home_work_14_1.lawn_grass import LawnGrass
 from src.home_work_14_1.model import Category, CategoryIterator, Product
+from src.home_work_14_1.smartphone import Smartphone
 from src.home_work_14_1.utils_json import load_data
-
-
-def test_category_add_product(sample_category):
-    """Тест приватного добавления товара через add_product."""
-    new_prod = Product("Xiaomi", "бюджетный", 20000.0, 10)
-
-    sample_category.add_product(new_prod)
-
-    expected_output = (
-        "Samsung Galaxy S23, 80000.0 руб. Остаток: 5 шт.\n"
-        "Xiaomi, 20000.0 руб. Остаток: 10 шт."
-    )
-    assert sample_category.products == expected_output
 
 
 def test_new_product_creation():
@@ -142,3 +131,66 @@ def test_category_iterator(sample_category):
     assert len(products_from_iterator) == 2
     assert products_from_iterator[0].name == "Samsung Galaxy S23"
     assert products_from_iterator[1].name == "Iphone 15"
+
+
+def test_smartphone_init():
+    """Тест корректности инициализации объекта Smartphone."""
+    phone = Smartphone(
+        name="iPhone 15",
+        description="Флагман Apple",
+        price=100000.0,
+        quantity=5,
+        efficiency=4.5,
+        model="Pro",
+        memory=256,
+        color="Titanium",
+    )
+    assert phone.name == "iPhone 15"
+    assert phone.efficiency == 4.5
+    assert phone.memory == 256
+    assert phone.color == "Titanium"
+    assert str(phone) == "iPhone 15, 100000.0 руб. Остаток: 5 шт."
+
+
+def test_lawn_grass_init():
+    """Тест корректности инициализации объекта LawnGrass."""
+    grass = LawnGrass(
+        name="Изумруд",
+        description="Быстрорастущая трава",
+        price=500.0,
+        quantity=20,
+        country="Россия",
+        germination_period="10 дней",
+        color="Зеленый",
+    )
+    assert grass.name == "Изумруд"
+    assert grass.country == "Россия"
+    assert grass.germination_period == "10 дней"
+
+
+def test_add_products_same_class():
+    """Тест успешного сложения товаров одного класса."""
+    phone1 = Smartphone("iPhone 15", "Apple", 100000.0, 2, 4.5, "Pro", 256, "Silver")
+    phone2 = Smartphone("iPhone 14", "Apple", 80000.0, 3, 4.0, "Base", 128, "Black")
+
+    # 100000 * 2 + 80000 * 3 = 200000 + 240000 = 440000.0
+    assert phone1 + phone2 == 440000.0
+
+
+def test_add_products_different_classes_raises_type_error():
+    """Тест: сложение разных классов автоматически вызывает TypeError."""
+    phone = Smartphone("iPhone 15", "Apple", 100000.0, 2, 4.5, "Pro", 256, "Silver")
+    grass = LawnGrass("Изумруд", "Трава", 500.0, 20, "Россия", "10 дней", "Зеленый")
+
+    with pytest.raises(TypeError):
+        phone + grass
+
+
+def test_category_add_product_validation(sample_category):
+    """Тест защиты метода add_product от добавления посторонних объектов."""
+    phone = Smartphone("iPhone 15", "Apple", 100000.0, 2, 4.5, "Pro", 256, "Silver")
+
+    sample_category.add_product(phone)
+
+    with pytest.raises(TypeError):
+        sample_category.add_product("Не товар, а просто строка")

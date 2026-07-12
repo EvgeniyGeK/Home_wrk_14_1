@@ -10,9 +10,9 @@ class Product:
         """Возвращает строковое представление продукта."""
         return f"{self.name}, {self.price} руб. Остаток: {self.quantity} шт."
 
-    def __add__(self, other) -> float:
-        """Возвращает суммарную стоимость остатков двух товаров на складе."""
-        if isinstance(other, Product):
+    def __add__(self, other):
+        """Складывает стоимость товаров только если они строго одного класса."""
+        if type(self) is type(other):
             total_self = self.price * self.quantity
             total_other = other.price * other.quantity
             return total_self + total_other
@@ -78,7 +78,12 @@ class Category:
         Category.product_count += len(products)
 
     def add_product(self, product):
-        """Добавляет объект Product в приватный список товаров."""
+        """Добавляет объект Product или его наследников в приватный список товаров."""
+        if not isinstance(product, Product):
+            raise TypeError(
+                "В категорию можно добавлять только продукты или их наследников!"
+            )
+
         self.__products.append(product)
         Category.product_count += 1
 
