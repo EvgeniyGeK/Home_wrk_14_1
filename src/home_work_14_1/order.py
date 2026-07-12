@@ -1,5 +1,5 @@
 from abc import ABC, abstractmethod
-from src.home_work_14_1.model import Product
+# from src.home_work_14_1.model import Product
 
 
 class AbstractOrderCategory(ABC):
@@ -17,7 +17,8 @@ class AbstractOrderCategory(ABC):
 class Order(AbstractOrderCategory):
     """Класс для оформления заказа на один товар."""
 
-    def __init__(self, product: Product, quantity_to_buy: int):
+    def __init__(self, product, quantity_to_buy: int):
+        from src.home_work_14_1.model import Product
         if not isinstance(product, Product):
             raise TypeError("Заказ можно оформить только на товар класса Product или его наследников!")
 

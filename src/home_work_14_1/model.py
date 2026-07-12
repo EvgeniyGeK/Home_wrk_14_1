@@ -35,9 +35,11 @@ class LogMixin:
 class Product(LogMixin,BaseProduct):
     def __init__(self, name: str, description: str, price: float, quantity: int):
         """Передали основные свойства продукта в абстрактный класс, оставили только уникальную логику для цены"""
+        self.__price = price
+
         super().__init__(name, description, price, quantity)
 
-        self.__price = price
+
 
 
     def __str__(self) -> str:

@@ -7,6 +7,7 @@ from src.home_work_14_1.lawn_grass import LawnGrass
 from src.home_work_14_1.model import Category, CategoryIterator, Product
 from src.home_work_14_1.smartphone import Smartphone
 from src.home_work_14_1.utils_json import load_data
+from src.home_work_14_1.order import Order
 
 
 def test_new_product_creation():
@@ -194,3 +195,14 @@ def test_category_add_product_validation(sample_category):
 
     with pytest.raises(TypeError):
         sample_category.add_product("Не товар, а просто строка")
+
+
+def test_log_mixin_output(capsys):
+    """Проверяем, что миксин автоматически печатает лог при создании продукта."""
+    p = Product("Тест Лог", "Описание лога", 1000.0, 10)
+
+    # Перехватываем вывод в консоль
+    captured = capsys.readouterr()
+
+    assert "Был создан объект: Product('Тест Лог', 'Описание лога', 1000.0, 10)" in captured.out
+
