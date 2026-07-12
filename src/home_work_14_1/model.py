@@ -22,14 +22,12 @@ class LogMixin:
     price: float
     quantity: int
     def __init__(self, name: str, description: str, price: float, quantity: int, *args, **kwargs):
-        # Сначала вызываем конструкторы остальных классов в цепочке наследования
+        """Сначала вызываем конструкторы классов в цепочке наследования, печатаем информацию о них в консоль"""
         super().__init__(name, description, price, quantity, *args, **kwargs)
-        # Сразу после создания объекта печатаем информацию о нём в консоль, используя его __repr__
         print(f"Был создан объект: {self.__repr__()}")
 
     def __repr__(self) -> str:
-        """Возвращает строковое представление объекта в виде: ИмяКласса('аргумент1', 'аргумент2', ...)"""
-        # Собираем все атрибуты, которые передаются при инициализации продукта
+        """Возвращает строковое представление объекта"""
         return f"{self.__class__.__name__}('{self.name}', '{self.description}', {self.price}, {self.quantity})"
 
 class Product(LogMixin,BaseProduct):
