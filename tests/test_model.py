@@ -216,3 +216,9 @@ def test_order_creation(sample_product):
     assert order.total_price == 160000.0
     assert str(order) == "Заказ: Samsung Galaxy S23, 2 шт. Итоговая стоимость: 160000.0 руб."
 
+
+def test_order_invalid_product():
+    """Тест на запрет оформления объекта постороннего класса."""
+    with pytest.raises(TypeError):
+        Order("Просто строка вместо товара", 5)
+
