@@ -1,4 +1,5 @@
 from abc import ABC, abstractmethod
+from src.home_work_14_1.order import AbstractOrderCategory
 
 
 class BaseProduct(ABC):
@@ -21,6 +22,7 @@ class LogMixin:
     description: str
     price: float
     quantity: int
+
     def __init__(self, name: str, description: str, price: float, quantity: int, *args, **kwargs):
         """Сначала вызываем конструкторы классов в цепочке наследования, печатаем информацию о них в консоль"""
         super().__init__(name, description, price, quantity, *args, **kwargs)
@@ -93,7 +95,7 @@ class Product(LogMixin,BaseProduct):
             self.__price = new_price
 
 
-class Category:
+class Category (AbstractOrderCategory):
     """Атрибуты класса для подсчета количества"""
 
     category_count = 0
@@ -120,6 +122,15 @@ class Category:
         Category.product_count += 1
 
     @property
+    def total_quantity(self) -> int:
+        """Реализуем обязательное свойство из абстрактного класса."""
+        return sum(product.quantity for product in self.__products)
+
+    def __str__(self) -> str:
+        """Возвращает строковое представление категории с подсчетом всех штук на складе."""
+        return f"{self.name}, количество продуктов: {self.total_quantity} шт."
+
+    @property
     def products(self) -> str:
         """Оптимизированный геттер с использованием __str__ продукта."""
         return "\n".join([str(product) for product in self.__products])
@@ -128,11 +139,6 @@ class Category:
     def raw_products(self) -> list:
         """Возвращает сырой список объектов продуктов."""
         return self.__products
-
-    def __str__(self) -> str:
-        """Возвращает строковое представление категории с подсчетом всех штук на складе."""
-        total_quantity = sum(product.quantity for product in self.__products)
-        return f"{self.name}, количество продуктов: {total_quantity} шт."
 
 
 class CategoryIterator:
