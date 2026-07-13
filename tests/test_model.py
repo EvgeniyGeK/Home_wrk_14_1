@@ -249,7 +249,14 @@ def test_add_product_zero_quantity_logs(sample_category, capsys):
     assert "Товар успешно добавлен." not in captured.out
 
 
+def test_add_product_success_logs(sample_category, capsys):
+    """Тест проверки успешного добавления товара и логирования try-else-finally."""
+    good_product = Product("Новинка", "Свежий телефон", 60000.0, 5)
 
+    sample_category.add_product(good_product)
+    captured = capsys.readouterr()
+    assert "Товар успешно добавлен." in captured.out
+    assert "Обработка добавления товара завершена." in captured.out
 
 
 
