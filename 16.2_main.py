@@ -1,5 +1,4 @@
-from src.home_work_14_1.model import Category, Product
-from src.home_work_14_1.utils_json import load_data
+from src.home_work_14_1.model import Category, CategoryIterator, Product
 
 if __name__ == "__main__":
     product1 = Product(

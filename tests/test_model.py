@@ -5,6 +5,7 @@ import pytest
 
 from src.home_work_14_1.lawn_grass import LawnGrass
 from src.home_work_14_1.model import Category, CategoryIterator, Product
+from src.home_work_14_1.order import Order
 from src.home_work_14_1.smartphone import Smartphone
 from src.home_work_14_1.utils_json import load_data
 
@@ -194,3 +195,35 @@ def test_category_add_product_validation(sample_category):
 
     with pytest.raises(TypeError):
         sample_category.add_product("Не товар, а просто строка")
+
+
+def test_log_mixin_output(capsys):
+    """Проверяем, что миксин автоматически печатает лог при создании продукта."""
+    p = Product("Тест Лог", "Описание лога", 1000.0, 10)
+
+    captured = capsys.readouterr()
+
+    assert (
+        "Был создан объект: Product('Тест Лог', 'Описание лога', 1000.0, 10)"
+        in captured.out
+    )
+
+
+def test_order_creation(sample_product):
+    """Тест корректности инициализации объекта Order (Заказ)."""
+    order = Order(sample_product, 2)
+
+    assert order.product == sample_product
+    assert order.total_quantity == 2
+    # 80000 * 2 = 160000.0
+    assert order.total_price == 160000.0
+    assert (
+        str(order)
+        == "Заказ: Samsung Galaxy S23, 2 шт. Итоговая стоимость: 160000.0 руб."
+    )
+
+
+def test_order_invalid_product():
+    """Тест на запрет оформления объекта постороннего класса."""
+    with pytest.raises(TypeError):
+        Order("Просто строка вместо товара", 5)
