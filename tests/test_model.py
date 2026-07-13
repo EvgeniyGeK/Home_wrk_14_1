@@ -239,6 +239,20 @@ def test_category_middle_price_empty():
     assert empty_category.middle_price() == 0.0
 
 
+def test_add_product_zero_quantity_logs(sample_category, capsys):
+    """Тест проверки перехвата ZeroQuantityProductError и логирования"""
+    zero_product = Product("Брак", "Сломанный телефон", 50000.0, 0)
+    sample_category.add_product(zero_product)
+    captured = capsys.readouterr()
+    assert "Ошибка добавления: Товар с нулевым количеством не может быть добавлен" in captured.out
+    assert "Обработка добавления товара завершена." in captured.out
+    assert "Товар успешно добавлен." not in captured.out
+
+
+
+
+
+
 
 
 
