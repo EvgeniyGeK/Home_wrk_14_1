@@ -1,6 +1,7 @@
 from abc import ABC, abstractmethod
 
 from src.home_work_14_1.order import AbstractOrderCategory
+from src.home_work_14_1.exceptions import ZeroQuantityProductError
 
 
 class BaseProduct(ABC):
@@ -117,14 +118,23 @@ class Category(AbstractOrderCategory):
         Category.product_count += len(products)
 
     def add_product(self, product):
-        """Добавляет объект Product или его наследников в приватный список товаров."""
+        """Добавляет продукт в категорию с полной обработкой исключений."""
         if not isinstance(product, Product):
             raise TypeError(
                 "В категорию можно добавлять только продукты или их наследников!"
             )
 
-        self.__products.append(product)
-        Category.product_count += 1
+        try:
+            if product.quantity == 0:
+                raise ZeroQuantityProductError()
+        except ZeroQuantityProductError as e:
+            print(f"Ошибка добавления: {e}")
+        else:
+            self.__products.append(product)
+            Category.product_count += 1
+            print("Товар успешно добавлен.")
+        finally:
+            print("Обработка добавления товара завершена.")
 
     def middle_price(self) -> float:
         """Подсчитывает и возвращает средний ценник всех товаров в категории.
