@@ -233,5 +233,12 @@ def test_category_middle_price(sample_category):
     """Тест расчета средней цены, когда в категории есть товары."""
     assert sample_category.middle_price() == 80000.0
 
+def test_category_middle_price_empty():
+    """Тест обработки средняя цена пустой категории равна 0."""
+    empty_category = Category("Пустая", "Без товаров", [])
+    assert empty_category.middle_price() == 0.0
+
+
+
 
 
