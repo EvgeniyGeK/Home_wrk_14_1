@@ -3,12 +3,12 @@ from unittest.mock import mock_open, patch
 
 import pytest
 
+from src.home_work_14_1.exceptions import ZeroQuantityProductError
 from src.home_work_14_1.lawn_grass import LawnGrass
 from src.home_work_14_1.model import Category, CategoryIterator, Product
 from src.home_work_14_1.order import Order
 from src.home_work_14_1.smartphone import Smartphone
 from src.home_work_14_1.utils_json import load_data
-from src.home_work_14_1.exceptions import ZeroQuantityProductError
 
 
 def test_new_product_creation():
@@ -229,9 +229,11 @@ def test_order_invalid_product():
     with pytest.raises(TypeError):
         Order("Просто строка вместо товара", 5)
 
+
 def test_category_middle_price(sample_category):
     """Тест расчета средней цены, когда в категории есть товары."""
     assert sample_category.middle_price() == 80000.0
+
 
 def test_category_middle_price_empty():
     """Тест обработки средняя цена пустой категории равна 0."""
@@ -244,7 +246,10 @@ def test_add_product_zero_quantity_logs(sample_category, capsys):
     zero_product = Product("Брак", "Сломанный телефон", 50000.0, 0)
     sample_category.add_product(zero_product)
     captured = capsys.readouterr()
-    assert "Ошибка добавления: Товар с нулевым количеством не может быть добавлен" in captured.out
+    assert (
+        "Ошибка добавления: Товар с нулевым количеством не может быть добавлен"
+        in captured.out
+    )
     assert "Обработка добавления товара завершена." in captured.out
     assert "Товар успешно добавлен." not in captured.out
 
@@ -257,11 +262,3 @@ def test_add_product_success_logs(sample_category, capsys):
     captured = capsys.readouterr()
     assert "Товар успешно добавлен." in captured.out
     assert "Обработка добавления товара завершена." in captured.out
-
-
-
-
-
-
-
-
