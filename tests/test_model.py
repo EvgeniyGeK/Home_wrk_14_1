@@ -8,6 +8,7 @@ from src.home_work_14_1.model import Category, CategoryIterator, Product
 from src.home_work_14_1.order import Order
 from src.home_work_14_1.smartphone import Smartphone
 from src.home_work_14_1.utils_json import load_data
+from src.home_work_14_1.exceptions import ZeroQuantityProductError
 
 
 def test_new_product_creation():
@@ -227,3 +228,10 @@ def test_order_invalid_product():
     """Тест на запрет оформления объекта постороннего класса."""
     with pytest.raises(TypeError):
         Order("Просто строка вместо товара", 5)
+
+def test_category_middle_price(sample_category):
+    """Тест расчета средней цены, когда в категории есть товары."""
+    assert sample_category.middle_price() == 80000.0
+
+
+
